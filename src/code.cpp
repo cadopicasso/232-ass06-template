@@ -292,7 +292,7 @@ int DoublyLinkedList::printForward() const
         currentNode=currentNode->getNext();
     }
     
-    return 0;
+    return count;
 }
 
 /// Print values tail -> head using prevPtr. Return the number of printed values.
@@ -304,7 +304,7 @@ int DoublyLinkedList::printBackward() const
         std::visit([](auto x) { std::cout << x << " "; },currentNode->getValue());
         currentNode=currentNode->getPrev();
     }
-    return 0;
+    return count;
 }
 
 /// Return count.
