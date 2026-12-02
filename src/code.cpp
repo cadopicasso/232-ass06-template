@@ -395,12 +395,12 @@ int StdDoublyLinkedList::printForward() const
 /// Print tail -> head (same format as Part 2). Return the number of values.
 int StdDoublyLinkedList::printBackward() const
 {
-    auto it = data.begin();
+    auto it = data.end();
 
-    for (size_t i = 0; i < data.size(); i++)
+    for (size_t i = 0; i < data.size()+1; i++)
     {
         std::visit([](auto x) { std::cout << x << " "; },*it);
-        it++;
+        it--;
     }
     
     
