@@ -105,9 +105,11 @@ DoubleNode *DoublyLinkedList::detachFirst()
         detachedNodePtr=headPtr;
 
         headPtr=detachedNodePtr->getNext();
-
+        
         if (headPtr==nullptr){
             tailPtr=nullptr;
+        }else{
+            headPtr->setPrev(nullptr);
         }
 
         detachedNodePtr->setNext(nullptr);
@@ -131,6 +133,8 @@ DoubleNode *DoublyLinkedList::detachLast()
             detachedNodePtr=tailPtr;
 
             tailPtr=tailPtr->getPrev();
+
+            tailPtr->setNext(nullptr);
 
             detachedNodePtr->setPrev(nullptr);
 
@@ -346,7 +350,7 @@ std::optional<NodeValue> StdDoublyLinkedList::popFrontValue()
     
     NodeValue front=data.front();
     data.pop_front();
-
+    
     return front;
 
 }
