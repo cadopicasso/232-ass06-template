@@ -301,9 +301,12 @@ int DoublyLinkedList::printBackward() const
     int num=0;
     DoubleNode* currentNode=tailPtr;
     while (currentNode != nullptr) {
-        std::visit([](const auto& val) {std::cout << val << " ";}, currentNode->getValue());
+        std::visit([](const auto& val) {
+            std::cout << val << " ";
+        }, currentNode->getValue());
+        
         num++;
-        currentNode = currentNode->getNext();
+        currentNode = currentNode->getPrev();
     }
     return num;
 }
