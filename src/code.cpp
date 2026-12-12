@@ -344,11 +344,11 @@ void StdDoublyLinkedList::pushBackValue(NodeValue value)
 std::optional<NodeValue> StdDoublyLinkedList::popFrontValue()
 {
     
-    if (data.size()==0){
+    if (data.empty()){
         return std::nullopt;
     }
     
-    NodeValue front=data.front();
+    NodeValue front = std::move(data.front());
     data.pop_front();
     
     return front;
@@ -358,14 +358,14 @@ std::optional<NodeValue> StdDoublyLinkedList::popFrontValue()
 /// Read the back element, remove it, return it. Empty -> std::nullopt.
 std::optional<NodeValue> StdDoublyLinkedList::popBackValue()
 {
-    if (data.size()==0){
+    if (data.empty()){
         return std::nullopt;
     }
     
-    NodeValue front=data.back();
+    NodeValue back = std::move(data.back());
     data.pop_back();
 
-    return front;
+    return back;
 }
 
 /// Remove only the FIRST element equal to value. Return true if removed.
@@ -403,16 +403,14 @@ int StdDoublyLinkedList::printForward() const
 /// Print tail -> head (same format as Part 2). Return the number of values.
 int StdDoublyLinkedList::printBackward() const
 {
-    auto it = data.end();
-
-    for (size_t i = 0; i < data.size()+1; i++)
-    {
-        std::visit([](auto x) { std::cout << x << " "; },*it);
-        it--;
+    int num=0;
+    for (auto it = data.rbegin(); it != data.rend(); ++it) {
+        std::visit([](const auto& val) {std::cout << val << " ";}, *it);
+        num++;
     }
     
     
-    return data.size();
+    return num;
 }
 
 /// size() returns size_t, length() returns int.
