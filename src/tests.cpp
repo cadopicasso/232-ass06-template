@@ -83,6 +83,7 @@ void test_delete_middle_keeps_links(void)
     
     doubLinkList.deleteValue(2);
 
+
     TEST_ASSERT_TRUE_MESSAGE(std::get<int>(doubLinkList.popBackValue().value())==3, "test_delete_middle_keeps_links FAIL 1");
     TEST_ASSERT_TRUE_MESSAGE(std::get<int>(doubLinkList.popBackValue().value())==1, "test_delete_middle_keeps_links FAIL 2");
 }
@@ -99,9 +100,12 @@ void test_std_delete_only_first(void)
 
     stdLinkList.pushBackValue(1);
     stdLinkList.pushBackValue(2);
-    stdLinkList.pushBackValue(1);
+    stdLinkList.pushBackValue(3);
+
+    
 
     stdLinkList.popFrontValue();
+    
     TEST_ASSERT_TRUE_MESSAGE(stdLinkList.length()==2, "test_std_delete_only_first FAIL 1");
     TEST_ASSERT_TRUE_MESSAGE(std::get<int>(stdLinkList.popFrontValue().value())==2, "test_std_delete_only_first FAIL 2");
 }

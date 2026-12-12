@@ -1,7 +1,7 @@
 CC     = g++
 CFLAGS = -Wall -g -Isrc -Ilib -Iinclude -std=c++23
 
-TARGET = bin/main.exe
+TARGET = bin/main.out
 
 OBJS = obj/main.o obj/code.o obj/tests.o obj/unity.o
 

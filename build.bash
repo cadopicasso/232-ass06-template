@@ -1,0 +1,1 @@
+make -f Makefile && cd bin && ./main.out && cd ..
